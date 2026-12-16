@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sawyer Wright · UX Designer</title>
+  <meta name="description" content="Portfolio of Sawyer Wright, a Human-Centered Design & Development and Advertising student at Penn State.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+
+  <script src="/components/site-nav.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <script src="/components/ux-projects.js" defer></script>
+  <script src="/components/site-toolbox.js" defer></script>
+</head>
+<body>
+  <site-nav></site-nav>
+
+  <main class="home container">
+    <h1 class="home__title">
+      <img src="/assets/title.svg" alt="Sawyer Wright">
+    </h1>
+
+    <section class="about">
+      <img class="about__photo" src="/assets/headshot.jpg" alt="Portrait of Sawyer Wright">
+      <div class="about__text">
+        <h2>Designer and Storyteller</h2>
+        <p>
+          I'm a <strong>Human-Centered Design &amp; Development</strong> and <strong>Advertising</strong>
+          student at Penn State interested in UX design, visual storytelling, and the intersection
+          of technology and communication.
+        </p>
+        <div class="about__links">
+          <a class="button" href="/assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="button" href="https://www.linkedin.com/in/sawyer-wright-ux" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <ux-projects></ux-projects>
+
+    <site-toolbox></site-toolbox>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

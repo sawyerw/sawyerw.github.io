@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CommonPlace App · Sawyer Wright</title>
+  <meta name="description" content="CommonPlace: an end-to-end UX case study for a friend-finding mobile app.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+
+  <script src="/components/site-nav.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <script src="/components/case-study-preview.js" defer></script>
+</head>
+<body class="case-study">
+  <site-nav></site-nav>
+
+  <main class="cs container">
+    <case-study-preview study="commonplace"></case-study-preview>
+
+    <section class="cs-section">
+      <h2>Problem Statement</h2>
+      <div class="cs-text">
+        <p><mark>People struggle to connect in public spaces</mark> because social and technological pressures discourage interaction, and existing environments rarely provide the conditions needed to naturally spark conversation.</p>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>Our Solution</h2>
+      <div class="cs-text">
+        <p>CommonPlace encourages meaningful interaction by matching nearby users with shared interests and <mark>guiding users to local spaces where face-to-face conversations can happen</mark> naturally. By showing who is open to meeting, the app creates common ground that makes starting conversations easier.</p>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>User Research</h2>
+      <div class="cs-text cs-findings">
+        <p><strong>People struggle the most with semi-structured events without clear talking points. If they knew a basic fun fact about a stranger or a guaranteed shared interest, they would be more likely to engage.</strong></p>
+        <div>
+          <h3>Known Interests</h3>
+          <p>It is very helpful to know at least one fact/interest about someone before starting a conversation.</p>
+        </div>
+        <div>
+          <h3>Phones as a Crutch</h3>
+          <p>When feeling nervous or alone in social situations, people sometimes turn to their phones to look busy.</p>
+        </div>
+        <div>
+          <h3>Formal vs Informal</h3>
+          <p>Informal settings (such as parties) can ease the pressure of meeting new people, and more formal settings (such as networking events) can provide a basic structure to conversation.</p>
+        </div>
+        <div>
+          <h3>Compliments</h3>
+          <p>Many people’s go-to opening line is complimenting someone’s outfit.</p>
+        </div>
+        <div>
+          <h3>Desire for Connection</h3>
+          <p>Both self-identified introverts and extroverts felt they could benefit by connecting with strangers more often.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>Sketches</h2>
+      <div class="cs-text">
+        <p>I included a rapid-fire question series because we learned from our research that fun facts are helpful for starting conversations and finding common ground. The design is <mark>inspired by Kahoot’s engaging and simple gamification.</mark></p>
+        <p>After completing the questions, users can browse and tap on nearby people to start chatting. The profiles and “find friends” flow borrow <mark>familiar patterns from dating apps,</mark> adapted specifically for meeting new friends rather than romantic matches.</p>
+      </div>
+      <img src="/assets/commonplace/sketches.webp" alt="Hand-drawn sketches of the CommonPlace screens: welcome, music questions, nearby people, chat, profile, and map.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Wireframe</h2>
+      <div class="cs-text">
+        <p>We turned my sketch into a simple Figma wireframe so we could focus on core actions and layout before worrying about colors or interaction details.</p>
+      </div>
+      <img src="/assets/commonplace/wireframe.webp" alt="Grayscale Figma wireframe of the CommonPlace onboarding, questions, people list, chat, and home screens, with annotations.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Design System</h2>
+      <div class="cs-text">
+        <p>We chose <mark>bright, happy colors and simple human‑form icons</mark> to represent connection, which later became part of our animation sequence.</p>
+      </div>
+      <img src="/assets/commonplace/design-system.webp" alt="CommonPlace design system: typography, color palette, icons, buttons, text fields, branding, and example screens.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Improvements After Critique</h2>
+      <div class="cs-text">
+        <h3>Signifier Problems</h3>
+        <p>We learned that the eye icon was thought to be clickable. This was due to the explanatory text having poor readability. To fix it, we made the explanation larger, and the eye icons gray and less button-like.</p>
+        <h3>Inconsistent Styling</h3>
+        <p>The bottom buttons were black plaintext which contrasted with the rest of the buttons having an intentional visual design. We replaced it with a forward arrow and a new back arrow, in case the user wants to change a past input.</p>
+      </div>
+      <div class="cs-media">
+        <img src="/assets/commonplace/critique-before.webp" width="431" alt="Create Profile screen before critique: small 'Visible to others' text and a plain-text Next button.">
+        <img src="/assets/commonplace/critique-after.webp" width="431" alt="Create Profile screen after critique: larger 'Visible to others' text, gray eye icons, and back and forward arrow buttons.">
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>Onboarding Animation Sketch</h2>
+      <div class="cs-text">
+        <p>Alongside the app prototype, I designed an interactive onboarding sequence. In this early sketch, I experimented with simple, moving human icons to illustrate how CommonPlace connects people to their surroundings and fits into real-world behavior. I kept the figures <mark>geometric and intentionally “paper‑doll” flat so anyone could see themselves in the flow.</mark></p>
+      </div>
+      <div class="cs-media">
+        <img src="/assets/commonplace/animation-sketch.webp" width="550" alt="Storyboard sketch of the onboarding animation, with simple figures meeting, creating profiles, and connecting.">
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>Final Onboarding Animation and App Demo</h2>
+      <div class="cs-text">
+        <p><mark>Watch the video below</mark> to see a full demonstration of the Commonplace app, including the animated onboarding sequence!</p>
+      </div>
+      <div class="cs-media">
+        <video src="/assets/commonplace/demo.mp4" width="461" controls preload="metadata"></video>
+      </div>
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

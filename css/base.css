@@ -1,0 +1,50 @@
+/* Reset + global styles */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Nav, page, footer stacked; the page grows so the footer always reaches the bottom. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--cream);
+  color: var(--plum);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  line-height: normal;
+}
+
+main { flex-grow: 1; }
+
+h1, h2, h3, p { margin: 0; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Centers content at 1280px with 80px side padding (1440px total, like the Figma frames) */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-width) + 2 * var(--page-padding));
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+/* Line break that only applies on phones: <br class="phone-break"> */
+@media (min-width: 641px) {
+  .phone-break { display: none; }
+}
+
+/* Hidden visually, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

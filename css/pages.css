@@ -1,0 +1,191 @@
+/* Page layouts. Reusable pieces live in components.css. */
+
+/* ---------- Home ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-top: 50px;
+  padding-bottom: var(--section-gap);
+}
+
+.home__title img { width: 100%; }
+
+.about {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+.about__photo {
+  width: 291px;
+  aspect-ratio: 291 / 364;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.about__text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 50px;
+  padding: 20px 40px;
+}
+
+.about__text h2 { font-size: var(--text-xl); }
+.about__text strong { color: var(--purple); }
+
+.about__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 50px;
+  padding-inline: 20px;
+}
+
+/* Tablet + phone: photo on top, everything centered */
+@media (max-width: 1024px) {
+  .about {
+    flex-direction: column;
+    gap: 40px;
+    padding: 0;
+  }
+
+  .about__photo { width: min(291px, 100%); }
+
+  .about__text {
+    gap: 32px;
+    padding: 0;
+    text-align: center;
+  }
+}
+
+/* Phone: buttons stacked, full width */
+@media (max-width: 640px) {
+  .about__links {
+    flex-direction: column;
+    align-self: stretch;
+    gap: 20px;
+    padding: 0;
+  }
+
+  .about__links .button { width: 100%; }
+}
+
+/* ---------- UX Projects ---------- */
+.ux-page {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  padding-block: var(--section-gap);
+}
+
+/* ---------- Page in progress (Marketing, Play) ---------- */
+.wip-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  padding-block: var(--section-gap);
+}
+
+/* ---------- Case study (shared by every study in /ux/) ---------- */
+body.case-study {
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.cs,
+case-study-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+.cs { padding-block: var(--section-gap); }
+
+.cs-title {
+  color: var(--lavender);
+  font-size: var(--text-hero);
+  text-align: center;
+  overflow-wrap: break-word;
+}
+
+.cs-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(24px, 18.37px + 1.502vw, 40px) var(--page-padding);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--plum);
+}
+
+.cs-preview__meta { font-weight: 700; }
+
+/* A section: heading, text, then optional image(s) */
+.cs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  /* Side indent shrinks from 100px (desktop) to 0 (phone) */
+  padding: 10px clamp(0px, -35.21px + 9.39vw, 100px);
+}
+
+.cs-section h2 { font-size: var(--text-xl); }
+.cs-section > img { width: 100%; }
+
+.cs-text {
+  line-height: 1.5;
+  letter-spacing: -0.44px;
+}
+
+.cs-text p + p,
+.cs-text p + h3 { margin-top: 1.5em; } /* one blank line, like in Figma */
+
+/* Highlights and sub-headings: bold lavender */
+.cs-text mark,
+.cs-text h3 {
+  background: none;
+  color: var(--lavender);
+  font-weight: 700;
+}
+
+.cs-text h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+}
+
+.cs-text ul {
+  margin: 0;
+  padding-left: 30px;
+}
+
+/* Research findings: heading, blank line, text; 40px between findings */
+.cs-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cs-findings h3 { margin-bottom: 1.5em; }
+
+/* Centered media at their own width (phones, narrow images, video) */
+.cs-media {
+  display: flex;
+  justify-content: center;
+  gap: clamp(16px, 7.55px + 2.254vw, 40px);
+}
+
+/* Side-by-side images shrink together instead of overflowing */
+.cs-media img {
+  min-width: 0;
+  height: auto;
+}
+
+.cs-media video {
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 461 / 820;
+}
+

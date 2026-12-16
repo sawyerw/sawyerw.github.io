@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sailing Site · Sawyer Wright</title>
+  <meta name="description" content="Windward Force: designing and coding a responsive sports league website.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Special+Elite&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+
+  <script src="/components/site-nav.js" defer></script>
+  <script src="/components/site-footer.js" defer></script>
+  <script src="/components/case-study-preview.js" defer></script>
+</head>
+<body class="case-study">
+  <site-nav></site-nav>
+
+  <main class="cs container">
+    <case-study-preview study="sailing"></case-study-preview>
+
+    <section class="cs-section">
+      <h2>Overview</h2>
+      <div class="cs-text">
+        <p>I designed and developed a responsive website from sketch to deployment using <mark>HTML, CSS, and JavaScript.</mark> The site features a fictional sailing league with teams, regattas, and programs, and was structured around <mark>reusable components</mark> suitable for <mark>dynamic content.</mark> The theme reflects my own interest in sailing.</p>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>Planning the Site</h2>
+      <div class="cs-text">
+        <p><mark>I reviewed sports league websites to identify common information architecture and navigation patterns.</mark> Based on those findings, I organized the site into Home, Teams, Regattas, and Programs. For my initial sketch, I started thinking about the nav bar layout and how the calendar would function on the Regattas page.</p>
+      </div>
+      <div class="cs-media">
+        <img src="/assets/sailing/sketch.webp" width="520" alt="Notebook sketch of the site's nav bar and a monthly regatta calendar with a color key.">
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>JSON for Reusable Content</h2>
+      <div class="cs-text">
+        <p>Teams and events were designed as repeatable components rather than unique pages. I created a <mark>JSON file to simulate database content,</mark> defining keys such as <strong>teamName</strong> and <strong>teamAddress</strong> so the interface could populate dynamically. Then I used <mark>JavaScript</mark> to generate each event card from that data. This meant I could add or change regatta content without rebuilding the layout each time.</p>
+      </div>
+      <img src="/assets/sailing/regatta-page.webp" alt="The deployed Regattas page, showing a grid of event cards generated from JSON data, one expanded to list attending teams.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Designing Two Themes</h2>
+      <div class="cs-text">
+        <p>I designed both <mark>light and dark themes</mark> before development. Although CSS made switching themes straightforward, each version required different color and contrast decisions to maintain readability and hierarchy.</p>
+      </div>
+      <img src="/assets/sailing/themes.webp" alt="The same event card in the light theme and the dark navy theme.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Designing for Mobile</h2>
+      <div class="cs-text">
+        <p>I designed desktop and mobile layouts before development, allowing breakpoints to match the intended component behavior instead of being added afterward. Figma's Auto Layout feature also helped me prototype the responsiveness.</p>
+      </div>
+      <img src="/assets/sailing/mobile-team-card.webp" alt="Figma team card component in wide light, wide dark, and narrow mobile layouts, next to its JSON data structure.">
+    </section>
+
+    <section class="cs-section">
+      <h2>Outcome</h2>
+      <div class="cs-text">
+        <p>The finished site was <mark>deployed with Vercel and functions as a responsive, data-driven website</mark> rather than a static prototype. Building the site myself gave me the opportunity to carry design decisions through implementation and see how reusable components, responsive layouts, and visual systems behaved in a real environment.</p>
+        <h3>Key Takeaways:</h3>
+        <ul>
+          <li>Designing reusable components made development faster and simplified future content updates.</li>
+          <li>Planning responsiveness and theme support during design reduced implementation changes later.</li>
+        </ul>
+      </div>
+      <img src="/assets/sailing/homepage-code.webp" alt="The deployed Windward Force homepage next to browser developer tools showing its component code.">
+    </section>
+  </main>
+
+  <site-footer></site-footer>
+</body>
+</html>

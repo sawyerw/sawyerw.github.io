@@ -1,0 +1,32 @@
+/* Design tokens — values taken from the Figma file. Change them here, not in other files. */
+:root {
+  /* Colors */
+  --plum: #3a2d34;     /* nav, footer, body text */
+  --cream: #fffbe5;    /* page background, text on plum */
+  --purple: #7b67a2;   /* buttons, accents */
+  --lavender: #beaed8; /* hover + current page, wordmark, footer credit */
+  --purple-dark: #473565; /* button hover */
+
+  /* Type */
+  --font-display: "Special Elite", "Courier New", monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  /* Sizes scale smoothly from a 375px phone (first number) to the 1440px desktop
+     design (last number). clamp(phone, formula, desktop) */
+  --text-hero: clamp(56px, 30.65px + 6.761vw, 128px); /* case study titles */
+  --text-xl:   clamp(32px, 26.37px + 1.502vw, 48px);  /* section headings */
+  --text-lg:   clamp(24px, 21.18px + 0.751vw, 32px);  /* nav links, buttons */
+  --text-md:   clamp(17px, 15.94px + 0.282vw, 20px);  /* body */
+
+  /* Layout */
+  --content-width: 1280px;
+  --page-padding: clamp(24px, 4.28px + 5.258vw, 80px);
+  --section-gap:  clamp(60px, 45.92px + 3.756vw, 100px);
+  --radius: 40px;
+
+  /* Breakpoints (CSS can't use variables in @media, so these are for reference):
+     tablet: max-width 1024px   ·   phone: max-width 640px */
+
+  /* Motion */
+  --fade: 250ms ease; /* hover transitions */
+}

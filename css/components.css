@@ -1,0 +1,430 @@
+/* Reusable pieces, in the order they appear on the Home page. */
+
+/* ---------- Logo (cat) ----------
+   Drawn as a mask so it takes the text color around it:
+   lavender when its link is active, cream otherwise. */
+.logo {
+  display: block;
+  aspect-ratio: 134 / 101.84;
+  background-color: currentColor;
+  transition: background-color var(--fade);
+  mask: url("/assets/logo.svg") center / contain no-repeat;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: relative;
+  z-index: 10;
+  background: var(--plum);
+  color: var(--cream);
+  font-family: var(--font-display);
+}
+
+/* Height, logo and gaps shrink smoothly with the screen, like the text. */
+.nav__inner {
+  height: clamp(88px, 67.22px + 5.54vw, 147px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__home {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+  font-size: var(--text-xl);
+}
+
+.nav__logo { width: clamp(64px, 39.35px + 6.573vw, 134px); }
+
+.nav__links {
+  display: flex;
+  gap: clamp(32px, 8.06px + 6.385vw, 100px);
+  margin: 0;
+  padding: 0 20px;
+  list-style: none;
+  font-size: var(--text-lg);
+}
+
+.nav a,
+.nav__toggle { transition: color var(--fade); }
+
+.nav a:hover,
+.nav a[aria-current="page"],
+.nav__toggle:hover { color: var(--lavender); }
+
+/* "Home" link only appears inside the phone menu */
+.nav__menu-home { display: none; }
+
+/* ☰ button: three lines that turn into ✕ when the menu is open. Phones only. */
+.nav__toggle {
+  position: relative;
+  z-index: 2;
+  display: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+.nav__toggle span,
+.nav__toggle span::before,
+.nav__toggle span::after {
+  position: absolute;
+  left: 8px;
+  width: 32px;
+  height: 3px;
+  border-radius: 3px;
+  background: currentColor;
+  transition: transform var(--fade), background-color var(--fade);
+}
+
+.nav__toggle span { top: 22px; }
+.nav__toggle span::before,
+.nav__toggle span::after { content: ""; left: 0; }
+.nav__toggle span::before { transform: translateY(-10px); }
+.nav__toggle span::after { transform: translateY(10px); }
+
+site-nav[open] .nav__toggle span { background: transparent; }
+site-nav[open] .nav__toggle span::before { transform: rotate(45deg); }
+site-nav[open] .nav__toggle span::after { transform: rotate(-45deg); }
+
+/* Tablet: one row, cat only ("Sawyer" stays readable to screen readers). */
+@media (max-width: 1024px) {
+  .nav__home,
+  .nav__links { padding-inline: 0; }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .nav__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav__toggle { display: block; }
+  .nav__menu-home { display: list-item; }
+
+  /* Full-screen plum menu with centered links; fades and slides in. */
+  .nav__links {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 0;
+    background: var(--plum);
+    font-size: var(--text-xl);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-16px);
+    transition: opacity var(--fade), transform var(--fade), visibility var(--fade);
+  }
+
+  site-nav[open] .nav__links {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  body.menu-open { overflow: hidden; }
+}
+
+/* ---------- Button ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: clamp(64px, 54.85px + 2.441vw, 90px);
+  border-radius: var(--radius);
+  background: var(--purple);
+  color: var(--cream);
+  font-size: var(--text-lg);
+  font-weight: 500;
+  transition: background-color var(--fade);
+}
+
+.button:hover { background: var(--purple-dark); }
+
+/* ---------- Project cards (components/ux-projects.js) ---------- */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+/* Default and hover thumbnails sit on top of each other; hover swaps them. */
+.project-card__thumb { display: grid; }
+
+.project-card__thumb img {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: 625 / 480;
+  object-fit: cover;
+}
+
+.project-card__hover {
+  opacity: 0;
+  transition: opacity var(--fade);
+}
+
+.project-card:hover .project-card__hover,
+.project-card:focus-visible .project-card__hover { opacity: 1; }
+
+.project-card h2 { font-size: var(--text-xl); }
+.project-card p { margin-top: 8px; }
+
+@media (max-width: 640px) {
+  .projects { grid-template-columns: 1fr; }
+  .project-card { gap: 24px; padding: 20px 0; }
+}
+
+/* ---------- Star ----------
+   One star shape, colored with CSS (purple unless a modifier says otherwise). */
+.star {
+  flex-shrink: 0;
+  color: var(--purple);
+  background-color: currentColor;
+  mask: url("/assets/star.svg") center top / 95% no-repeat;
+}
+
+/* Stars shrink smoothly with the screen, like the text. */
+.star--sm { width: clamp(24px, 14.85px + 2.441vw, 50px); aspect-ratio: 1; }
+.star--lg { width: clamp(48px, 29.69px + 4.883vw, 100px); aspect-ratio: 1; }
+.star--plum { color: var(--plum); }
+.star--lavender { color: var(--lavender); }
+
+/* ---------- Page title: ★ ★ Title ★ ★ ---------- */
+.page-title {
+  display: flex;
+  width: fit-content;
+  margin-inline: auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 9.18px + 0.751vw, 20px);
+  padding-inline: 40px;
+  font-size: var(--text-xl);
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .page-title { padding-inline: 0; }
+}
+
+/* Phone: only the two big stars */
+@media (max-width: 640px) {
+  .page-title .star--sm { display: none; }
+}
+
+/* ---------- Toolbox (components/site-toolbox.js) ---------- */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  padding: 20px 0;
+  list-style: none;
+}
+
+/* Tablet: 2 aligned columns · Phone: 1 column. The grid stays centered. */
+@media (max-width: 1024px) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .tools { grid-template-columns: max-content; }
+}
+
+/* ---------- Section heading: ★ Title ———— ---------- */
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 20px;
+  color: var(--purple);
+  font-size: var(--text-xl);
+}
+
+.section-heading::before {
+  content: "";
+  width: 50px;
+  height: 50px;
+  background-color: currentColor;
+  mask: url("/assets/star.svg") center top / 95% no-repeat;
+}
+
+.section-heading::after {
+  content: "";
+  flex: 1;
+  height: 5px;
+  margin-left: 10px;
+  border-radius: 5px;
+  background: currentColor;
+}
+
+/* ---------- Page in progress (Marketing, Play) ---------- */
+.wip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  max-width: 655px;
+  margin-inline: auto;
+  padding: 20px 40px;
+  text-align: center;
+}
+
+.wip__logo { width: clamp(120px, 89.72px + 8.075vw, 206px); }
+.wip h2 { font-size: var(--text-xl); }
+
+/* ---------- Tags (skill pills) ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 0;
+  padding: 20px 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 15px 40px;
+  border-radius: var(--radius);
+  background: var(--purple);
+  color: var(--cream);
+}
+
+/* Phone: slimmer pills so most tags stay on one line */
+@media (max-width: 640px) {
+  .tags { gap: 12px; }
+  .tag { padding: 10px 20px; }
+}
+
+/* ---------- Tool (toolbox item) ---------- */
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+}
+
+.tool img { width: 80px; }
+.tool strong { display: block; margin-bottom: 5px; }
+
+/* Phone: smaller icons and padding so more tools fit on screen */
+@media (max-width: 640px) {
+  .tool { gap: 16px; padding: 12px; }
+  .tool img { width: 56px; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--plum);
+  color: var(--cream);
+}
+
+.footer__inner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-block: 50px;
+}
+
+.footer__credit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: var(--lavender);
+}
+
+.footer__cat {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  padding-inline: 2px;
+}
+
+.footer__meow {
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  color: var(--cream);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.footer__logo { width: 100px; }
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 20px;
+}
+
+.footer__contact h2 {
+  padding-bottom: 15px;
+  border-bottom: 3px solid currentColor;
+  font-size: var(--text-lg);
+  text-align: center;
+}
+
+.footer__contact ul {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__contact a { transition: color var(--fade); }
+.footer__contact a:hover { color: var(--lavender); }
+
+/* Phone: everything centered — contact on top, then cat, "Meow!", credit */
+@media (max-width: 640px) {
+  .footer__inner {
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .footer__contact { padding: 0; }
+
+  .footer__credit {
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer__cat {
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+
+  .footer__meow {
+    writing-mode: horizontal-tb;
+    rotate: none;
+  }
+}
